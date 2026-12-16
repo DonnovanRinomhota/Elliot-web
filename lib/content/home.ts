@@ -125,7 +125,7 @@ const RAW: Record<Locale, Content> = {
       title: ["Keep every", "property enquiry", "moving."],
       lead: "From the first customer enquiry to property matching, viewing appointments and agent follow-ups, Elliot connects the work that keeps your agency's opportunities moving.",
       primary: "Request a demo",
-      secondary: "See how it works",
+      secondary: "Try the live demo",
       sceneAlt: "A laptop showing Elliot's dashboard overview: conversations this week, chats handled by Elliot, leads received and viewings booked.",
       floating: [
         { title: "Qualify leads", text: "Focus on the right prospects.", icon: "people" },
@@ -363,7 +363,7 @@ const RAW: Record<Locale, Content> = {
       title: ["Żadne zapytanie", "o nieruchomość", "nie utknie."],
       lead: "Od pierwszego zapytania, przez dopasowanie ofert i umawianie prezentacji, po kolejne kontakty agentów: Elliot łączy pracę, dzięki której szanse sprzedaży Twojego biura nie stoją w miejscu.",
       primary: "Umów prezentację",
-      secondary: "Zobacz, jak to działa",
+      secondary: "Wypróbuj demo na żywo",
       sceneAlt: "Laptop z panelem Elliota: rozmowy w tym tygodniu, rozmowy obsłużone przez Elliota, nowi klienci i umówione prezentacje.",
       floating: [
         { title: "Kwalifikuje klientów", text: "Skup się na właściwych osobach.", icon: "people" },

@@ -10,6 +10,7 @@ import { ElliotMark } from "@/components/ElliotLogoArt";
 import ToolsGraphic from "@/components/sections/ToolsGraphic";
 import ProductShowcase from "@/components/showcase/ProductShowcase";
 import PhotoSplit from "@/components/showcase/PhotoSplit";
+import { CompareSection, PricingSection, FounderSection } from "@/components/home/TrustSections";
 import agentViewing from "@/public/images/photos/agent-viewing.webp";
 import apartment from "@/public/images/photos/apartment-interior.webp";
 
@@ -146,7 +147,9 @@ export default function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <Hero t={t.hero} bookHref={ui.bookHref} howHref={`#${ids.flow}`} />
+      <Hero t={t.hero} bookHref={ui.bookHref} howHref={locale === "pl" ? "/pl/demo" : "/demo"} />
+
+      <CompareSection locale={locale} />
 
       {/* The problem */}
       <section className="section-light py-24 md:py-32">
@@ -356,6 +359,10 @@ export default function HomePage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+
+      <PricingSection locale={locale} />
+
+      <FounderSection locale={locale} />
 
       {/* Final CTA */}
       <section className="relative overflow-hidden py-28 md:py-36">

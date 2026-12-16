@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import { ElliotChatProvider } from "@/components/chat/ElliotChatProvider";
 import ElliotChatLauncher from "@/components/chat/ElliotChatLauncher";
 import ScrollRevealInit from "@/components/ScrollRevealInit";
-import { SITE_URL } from "@/lib/site";
+import { OWNER, SITE_URL } from "@/lib/site";
 import { withStatus } from "@/lib/capabilities";
 
 
@@ -71,6 +71,7 @@ const JSON_LD = {
       url: SITE_URL,
       logo: `${SITE_URL}/apple-touch-icon.png`,
       description: "Revenue operations for real estate agencies.",
+      founder: { "@type": "Person", name: OWNER.name, sameAs: [OWNER.linkedin] },
     },
     {
       "@type": "WebSite",
