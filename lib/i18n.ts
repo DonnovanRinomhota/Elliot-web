@@ -38,6 +38,7 @@ export const UI = {
       { href: "/how-it-works", label: "How it works" },
       { href: "/industries/real-estate", label: "Real estate" },
       { href: "/managed-advertising", label: "Advertising" },
+      { href: "/#pricing", label: "Pricing" },
       { href: "/contact", label: "Contact" },
     ],
     talk: "Talk to Elliot",
@@ -60,6 +61,7 @@ export const UI = {
             { href: "/how-it-works", label: "How it works" },
             { href: "/industries/real-estate", label: "Real estate" },
             { href: "/managed-advertising", label: "Managed advertising" },
+            { href: "/#pricing", label: "Pricing" },
           ],
         },
         {
@@ -87,6 +89,7 @@ export const UI = {
       { href: "/pl/jak-to-dziala", label: "Jak to działa" },
       { href: "/pl/nieruchomosci", label: "Nieruchomości" },
       { href: "/pl/obsluga-reklam", label: "Reklamy" },
+      { href: "/pl#cennik", label: "Cennik" },
       { href: "/pl/kontakt", label: "Kontakt" },
     ],
     talk: "Porozmawiaj z Elliotem",
@@ -109,6 +112,7 @@ export const UI = {
             { href: "/pl/jak-to-dziala", label: "Jak to działa" },
             { href: "/pl/nieruchomosci", label: "Nieruchomości" },
             { href: "/pl/obsluga-reklam", label: "Obsługa reklam" },
+            { href: "/pl#cennik", label: "Cennik" },
           ],
         },
         {

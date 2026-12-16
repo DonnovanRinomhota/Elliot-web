@@ -52,15 +52,15 @@ export default function Navbar() {
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex xl:gap-10" aria-label="Primary">
+        <nav className="hidden items-center gap-8 xl:flex 2xl:gap-10" aria-label="Primary">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-[15px] font-medium text-white/85 transition-colors hover:text-white">
+            <Link key={l.href} href={l.href} className="whitespace-nowrap text-[15px] font-medium text-white/85 transition-colors hover:text-white">
               {l.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden items-center gap-5 xl:flex">
           <Link
             href={twinPath(pathname, other)}
             hrefLang={other}
@@ -77,7 +77,7 @@ export default function Navbar() {
           </ButtonLink>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <Link
             href={twinPath(pathname, other)}
             hrefLang={other}
@@ -101,7 +101,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-white/10 px-6 pb-6 pt-3 lg:hidden">
+        <div className="border-t border-white/10 px-6 pb-6 pt-3 xl:hidden">
           <nav className="flex flex-col" aria-label="Mobile">
             {links.map((l) => (
               <Link

@@ -25,7 +25,7 @@ const RULES: { match: RegExp; reply: string }[] = [
   {
     match: /cost|price|pricing|how much/i,
     reply:
-      "Pricing depends on your business size and what you'd like me to handle — I don't have a public price list here yet. The fastest way to get real numbers is to book a demo and walk through your use case with the team.",
+      "Elliot starts from €199 a month plus a one-off setup from €500 (net prices). The final price depends on the size of your agency and is agreed in writing. The 15-minute intro call is free if you'd like exact numbers.",
   },
   {
     match: /demo/i,
