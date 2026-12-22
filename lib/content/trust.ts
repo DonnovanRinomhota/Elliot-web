@@ -1,5 +1,5 @@
 // Homepage sections that answer "why trust this?": how Elliot differs from a
-// generic chatbot, what it costs, and who is behind it.
+// generic chatbot and what it costs.
 //
 // Only capabilities marked "live" in lib/capabilities.ts are claimed here.
 // WhatsApp, ASARI and email attachments are still "testing", so they are left
@@ -36,15 +36,6 @@ type Content = {
     note: string;
     primary: string;
     secondary: string;
-  };
-  founder: {
-    eyebrow: string;
-    title: string;
-    photoAlt: string;
-    role: string;
-    paragraphs: string[];
-    linkedin: string;
-    book: string;
   };
 };
 
@@ -99,19 +90,6 @@ export const TRUST: Record<Locale, Content> = {
       primary: "Book an intro call",
       secondary: "Try the live demo",
     },
-    founder: {
-      eyebrow: "Who's behind Elliot",
-      title: "You'll work with me directly.",
-      photoAlt: "Donnovan Rinomhota, founder of Elliot",
-      role: "Founder · Warsaw",
-      paragraphs: [
-        "I'm Donnovan, and I build Elliot in Warsaw. Property enquiries often arrive in the evening and at weekends, when nobody at the agency can answer, and by Monday many of those clients have already booked a viewing somewhere else.",
-        "Elliot takes over the first, repetitive part of every enquiry, so your agents spend their time with people who are ready to view, buy, rent or sell.",
-        "When you choose Elliot, you don't get a ticket system. You get me: I set it up with your team, I look at the conversations with you, and I fix what needs fixing.",
-      ],
-      linkedin: "Connect on LinkedIn",
-      book: "Book a call with me",
-    },
   },
   pl: {
     compare: {
@@ -162,19 +140,6 @@ export const TRUST: Record<Locale, Content> = {
       note: "Chcesz najpierw zobaczyć? 15-minutowa rozmowa wstępna jest bezpłatna, tak jak demo na żywo.",
       primary: "Umów rozmowę wstępną",
       secondary: "Wypróbuj demo na żywo",
-    },
-    founder: {
-      eyebrow: "Kto stoi za Elliotem",
-      title: "Pracujesz bezpośrednio ze mną.",
-      photoAlt: "Donnovan Rinomhota, twórca Elliota",
-      role: "Założyciel · Warszawa",
-      paragraphs: [
-        "Nazywam się Donnovan i tworzę Elliota w Warszawie. Zapytania o nieruchomości często przychodzą wieczorem i w weekendy, gdy nikt w biurze nie może odpowiedzieć, a do poniedziałku wielu z tych klientów umawia się już na prezentację gdzie indziej.",
-        "Elliot przejmuje pierwszą, powtarzalną część każdego zapytania, żeby Twoi agenci poświęcali czas osobom gotowym obejrzeć, kupić, wynająć lub sprzedać.",
-        "Wybierając Elliota, nie dostajesz systemu zgłoszeń. Dostajesz mnie: wdrażam go z Twoim zespołem, razem przeglądamy rozmowy i poprawiam to, co trzeba.",
-      ],
-      linkedin: "Połącz się na LinkedIn",
-      book: "Umów rozmowę ze mną",
     },
   },
 };
