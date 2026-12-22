@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 import { localeFromPath, UI } from "@/lib/i18n";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export default function Footer() {
   const locale = localeFromPath(usePathname());
@@ -16,6 +17,9 @@ export default function Footer() {
         <div className="col-span-2">
           <Logo />
           <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-slate-600">{t.tagline}</p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-5 inline-block text-[14px] font-medium text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline">
+            {CONTACT_EMAIL}
+          </a>
         </div>
 
         {t.columns.map((col) => (
