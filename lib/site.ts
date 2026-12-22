@@ -23,3 +23,6 @@ export const LEGAL_UPDATED = { en: "12 November 2026", pl: "12 listopada 2026" }
 
 /** Where agencies sign in to their dashboard. */
 export const DASHBOARD_URL = "https://app.getelliot.eu";
+
+/** Public contact address, shown on the Contact page and in the footer. */
+export const CONTACT_EMAIL = "hello@getelliot.eu";
