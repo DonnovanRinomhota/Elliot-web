@@ -44,7 +44,6 @@ property listing.
 | --- | --- | --- |
 | `agent-viewing.webp` | An agent showing a flat to a couple | Home ("People and Elliot") |
 | `apartment-interior.webp` | A modern apartment interior | Home (real estate), Real estate page |
-| `founder.webp` | Donnovan Rinomhota, the founder (his own portrait, 800×999) | Home ("Who's behind Elliot") |
 
 A third supplied image, an AI-generated mock-up of a "Property Matching"
 screen, is **not used**: it imitates the product's interface without being a

@@ -6,8 +6,6 @@ export const SITE_URL = "https://getelliot.eu";
 export const OWNER = {
   name: "Donnovan Rinomhota",
   country: { en: "Poland", pl: "Polska" },
-  city: { en: "Warsaw", pl: "Warszawa" },
-  linkedin: "https://www.linkedin.com/in/don-rinomhota-6182183b0",
 };
 
 /**
