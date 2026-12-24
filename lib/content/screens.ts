@@ -1,5 +1,6 @@
-// The five dashboard screens shown on the public site (homepage and Product
-// page). Real screenshots of the Elliot dashboard, taken with a made-up
+// The dashboard screens shown on the public site. The five below have tabs
+// (homepage and Features page); "inbox" and "approvals" are shown on their own
+// (human control and follow-ups). Real screenshots of the Elliot dashboard, taken with a made-up
 // agency and sample data (no real clients). The rest of the dashboard
 // (settings, approvals rules, the control panel, system health) is kept for
 // private demos on purpose: see docs/website-assets.md.
@@ -12,10 +13,12 @@ import leads from "@/public/images/elliot/dashboard-leads.webp";
 import conversations from "@/public/images/elliot/dashboard-conversations.webp";
 import listings from "@/public/images/elliot/dashboard-listings.webp";
 import calendar from "@/public/images/elliot/dashboard-calendar.webp";
+import inbox from "@/public/images/elliot/dashboard-inbox.webp";
+import approvals from "@/public/images/elliot/dashboard-approvals.webp";
 
-export type ScreenKey = "overview" | "leads" | "conversations" | "listings" | "calendar";
+export type ScreenKey = "overview" | "leads" | "conversations" | "listings" | "calendar" | "inbox" | "approvals";
 
-export const SCREEN_IMAGES: Record<ScreenKey, StaticImageData> = { overview, leads, conversations, listings, calendar };
+export const SCREEN_IMAGES: Record<ScreenKey, StaticImageData> = { overview, leads, conversations, listings, calendar, inbox, approvals };
 
 type Screen = { key: ScreenKey; label: string; title: string; text: string; alt: string };
 
@@ -41,7 +44,7 @@ const RAW: Record<Locale, { note: string; items: Screen[] }> = {
         key: "conversations",
         label: "Conversations",
         title: "Every conversation, with what happened next.",
-        text: "Website chat, email and WhatsApp in one list. Open one to see the client's needs, the thread and whether a viewing was booked or a person took over.",
+        text: "Website chat and email in one list. Open one to see the client's needs, the thread and whether a viewing was booked or a person took over.",
         alt: "Elliot conversations: a list of client conversations by channel, and an open chat where Elliot suggests matching listings and books a viewing.",
       },
       {
@@ -81,7 +84,7 @@ const RAW: Record<Locale, { note: string; items: Screen[] }> = {
         key: "conversations",
         label: "Rozmowy",
         title: "Każda rozmowa i to, co wydarzyło się dalej.",
-        text: "Czat na stronie, e-mail i WhatsApp na jednej liście. Otwórz rozmowę, żeby zobaczyć potrzeby klienta, cały wątek i czy umówiono prezentację lub rozmowę przejął agent.",
+        text: "Czat na stronie i e-mail na jednej liście. Otwórz rozmowę, żeby zobaczyć potrzeby klienta, cały wątek i czy umówiono prezentację lub rozmowę przejął agent.",
         alt: "Rozmowy w panelu Elliota: lista rozmów według kanału i otwarty czat, w którym Elliot proponuje pasujące oferty i umawia prezentację.",
       },
       {

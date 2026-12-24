@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import { submitDemoRequest } from "@/services/elliotApi";
+import { track } from "@/lib/track";
 import type { Locale } from "@/lib/i18n";
 
 // Option values stay in English so submissions look the same in n8n
@@ -101,6 +102,7 @@ export default function DemoRequestForm({ locale = "en" }: { locale?: Locale }) 
         automate: String(form.get("automate") || ""),
       });
       setStatus("sent");
+      track("demo_request_submitted");
     } catch {
       setStatus("error");
     }

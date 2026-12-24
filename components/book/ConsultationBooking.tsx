@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { bookConsultation, CallType, getConsultationSlots, LIVE_BACKEND, Slot } from "@/services/elliotApi";
+import { track } from "@/lib/track";
 
 const TZ = "Europe/Warsaw";
 
@@ -13,7 +14,7 @@ const T = {
     step3: "3. Your details",
     types: {
       intro: { title: "15-minute intro call", text: "Questions, pricing and whether Elliot fits your agency." },
-      demo: { title: "30-minute live demo", text: "See Elliot answer clients on WhatsApp, email and your website, and the dashboard your team uses." },
+      demo: { title: "30-minute live demo", text: "See Elliot answer clients on your website and by email, and the dashboard your team uses." },
     },
     meet: "On Google Meet. The link comes with the confirmation.",
     tzNote: "Times are in Warsaw time (CET).",
@@ -65,7 +66,7 @@ const T = {
     step3: "3. Twoje dane",
     types: {
       intro: { title: "15-minutowa rozmowa wstępna", text: "Pytania, cennik i czy Elliot pasuje do Twojego biura." },
-      demo: { title: "30-minutowa prezentacja na żywo", text: "Zobacz, jak Elliot odpowiada klientom na WhatsAppie, w mailu i na stronie, oraz panel dla zespołu." },
+      demo: { title: "30-minutowa prezentacja na żywo", text: "Zobacz, jak Elliot odpowiada klientom na stronie i e-mailem, oraz panel dla zespołu." },
     },
     meet: "Przez Google Meet. Link przyjdzie z potwierdzeniem.",
     tzNote: "Godziny podane są w czasie warszawskim.",
@@ -251,6 +252,7 @@ export default function ConsultationBooking({ locale }: { locale: Locale }) {
     setBusy(false);
     if (r.ok) {
       setDone({ starts_at: r.starts_at || slot.starts_at, meet_link: r.meet_link, sent_to: r.confirmation_sent_to });
+      track("consultation_booked", { type, lang: locale });
       return;
     }
     if (r.taken) {
