@@ -13,13 +13,19 @@ appears in them. They were checked by eye before being added.
 
 | File | Screen | Used on |
 | --- | --- | --- |
-| `dashboard-overview.webp` | Overview | Home (showcase), Product, How it works |
-| `dashboard-leads.webp` | Leads | Home (showcase), Product, Managed advertising |
-| `dashboard-conversations.webp` | Conversations | Home (showcase), Product |
-| `dashboard-listings.webp` | Listings | Home (showcase), Product |
-| `dashboard-calendar.webp` | Calendar | Home (showcase), Product, Real estate |
+| `dashboard-overview.webp` | Overview | Home (hero and tabs), Features, How it works |
+| `dashboard-leads.webp` | Leads | Home (tabs), Features, Managed advertising |
+| `dashboard-conversations.webp` | Conversations | Home (tabs), Features |
+| `dashboard-listings.webp` | Listings | Features |
+| `dashboard-calendar.webp` | Calendar | Home (tabs), Features, Real estate |
+| `dashboard-inbox.webp` | Inbox: a client who asked for a person, with Elliot's summary | Home (human control), Features |
+| `dashboard-approvals.webp` | Approvals: follow-up drafts waiting for an OK | Home (human control), Features |
 
-All are 2000×1250 WebP (quality 82). Captions on the site say "Real Elliot
+The first five are 2000×1250 WebP (quality 82). The inbox (1660×480) and
+approvals (1660×840) screens were taken in December 2026 the same way, at the
+same scale, and cropped to the part of the page that matters (no sidebar).
+The approvals screen shows the product's own "Blocked on WhatsApp 0" filter;
+that is the real interface, not a claim that WhatsApp is live. Captions on the site say "Real Elliot
 dashboard, shown with sample data." Copy for each screen lives in
 `lib/content/screens.ts`.
 
@@ -42,8 +48,10 @@ property listing.
 
 | File | Shows | Used on |
 | --- | --- | --- |
-| `agent-viewing.webp` | An agent showing a flat to a couple | Home ("People and Elliot") |
-| `apartment-interior.webp` | A modern apartment interior | Home (real estate), Real estate page |
+| `apartment-interior.webp` | A modern apartment interior | Home (hero: the matching listing's thumbnail), Real estate page |
+
+`agent-viewing.webp` was removed in December 2026 when the homepage section
+that used it was merged into "Human control".
 
 A third supplied image, an AI-generated mock-up of a "Property Matching"
 screen, is **not used**: it imitates the product's interface without being a
@@ -53,5 +61,19 @@ real screenshot.
 
 | File | Notes |
 | --- | --- |
-| `public/images/hero-scene.webp` | The homepage hero (a laptop in a glass scene). Pre-dates this redesign. It shows a dashboard-like screen; confirm it was made from a real screenshot, or replace it with a framed real screenshot. |
-| `public/og.png` | Social sharing image. Pre-dates this redesign. |
+| `public/og.png` | Social sharing image. Pre-dates the December 2026 redesign. |
+
+`hero-scene.webp` (a laptop in a glass scene) was removed in December 2026: it
+could not be confirmed as a real screenshot, so the hero now shows the real
+Overview screenshot in a browser frame, with three text cards over it.
+
+## Product tour video (`public/video/`)
+
+| File | Notes |
+| --- | --- |
+| `elliot-product-tour.mp4` | 2:37, 1280×720, H.264/AAC, about 8.5 MB. Recorded from the real dashboard running locally with the same sample data as the screenshots; the "Real Elliot dashboard · sample data" label is in every frame. English voice-over is a synthetic voice (Kokoro, voice am_michael). Only loads when a visitor presses play. |
+| `elliot-product-tour-poster.webp` | A frame from the video (the Overview), shown before play. |
+| `elliot-product-tour.en.vtt` | English captions, from the voice-over script. |
+
+The voice-over says the tagline "Keep every property enquiry moving", the
+headline before December 2026. Re-record the last line if that matters.
