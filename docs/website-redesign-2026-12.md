@@ -78,8 +78,14 @@ final call to action.
 `/integrations`, `/pricing`, `/about`. Their copy is in
 `lib/content/pages.ts`.
 
+**No status labels.** The site shows no "Available now", "In testing" or
+"Planned" labels (decided 24 December 2026). Features and Integrations list
+only what is `live` in `lib/capabilities.ts`; items in testing stay in the
+copy, hidden, and appear when their status becomes `live`. The build fails if
+a sentence marks a capability that isn't live.
+
 **New components** (`components/site/`): `Section`/`SectionHeader`,
-`ChatPreview`, `DashboardTabs`, `ProductTour`, `StatusBadge`, `ClosingCTA`,
+`ChatPreview`, `DashboardTabs`, `ProductTour`, `ClosingCTA`,
 `TrackClicks`. Page components in `components/pages/`.
 
 **Removed** (no longer used): the old Product page components, Tools graphic,
@@ -87,10 +93,9 @@ Trust sections and their copy, Product showcase, `hero-scene.webp`,
 `agent-viewing.webp`, and the copy for removed sections in
 `lib/content/product.ts`.
 
-**Accuracy fixes:** "(in testing)" markers work again; WhatsApp removed from
-the demo-call description and the conversations caption; ASARI labelled as in
-testing on the Real estate page; nothing in testing is described as available
-anywhere.
+**Accuracy fixes:** WhatsApp and ASARI removed from How it works, the
+demo-call description, the conversations caption and the Real estate page;
+nothing in testing is described as available anywhere.
 
 **SEO:** new titles and descriptions per page, canonical and hreflang on the
 new pages, Open Graph titles, a `SoftwareApplication` entry with the starting
@@ -126,6 +131,10 @@ fonts. Old addresses redirect: `/product` → `/features`, `/pl/produkt` →
 
 ## 6. Remaining issues
 
+- The Terms of use (`lib/content/legal.ts`, both languages) still say "we
+  mark features that are still in testing or not yet available". The site no
+  longer marks them; it leaves them out. Update that sentence (and
+  `LEGAL_UPDATED`) if you agree.
 - How it works, Real estate, Managed advertising, Demo, Book and Contact keep
   their earlier light and sky-blue sections under the new dark page header.
 - The Leads screenshot shows a WhatsApp icon on two sample leads (the real
