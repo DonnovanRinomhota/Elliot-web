@@ -20,8 +20,8 @@ npm run build      # production build (run before merging)
 | English | Polish | What it is |
 |---|---|---|
 | `/` | `/pl` | Home: problem, how it works, the product, human control, implementation and price, booking |
-| `/features` | `/pl/funkcje` | Every feature in seven groups, with "In testing" / "Planned" labels; data and trust |
-| `/integrations` | `/pl/integracje` | Every connection and its status |
+| `/features` | `/pl/funkcje` | Every feature in seven groups; data and trust |
+| `/integrations` | `/pl/integracje` | The connections agencies can use |
 | `/pricing` | `/pl/cennik` | The plan, the setup and the questions agencies ask before booking |
 | `/about` | `/pl/o-nas` | What Elliot is and how we work |
 | `/how-it-works` | `/pl/jak-to-dziala` | Set-up steps and the dashboard |
@@ -46,12 +46,13 @@ green tick before merging; Vercel deploys `main` by itself.
 ## Where the words live
 
 - **`lib/capabilities.ts`: how far each feature is** (`live`, `testing`,
-  `planned`). This is the only place a status is written; the labels on the
-  Features and Integrations pages and every "(in testing)" in running text
-  come from it. The homepage and Pricing page only describe what is `live`. Mark something `live` only when a real agency can use
+  `planned`). The site shows no status labels: Features and Integrations
+  list only what is `live` here, and the build fails if a sentence marks a
+  capability that isn't live. Items in testing stay in the copy, hidden, and
+  appear when their status becomes `live`. Mark something `live` only when a real agency can use
   it today. Code that exists but hasn't run for a real agency is `testing`.
-  When WhatsApp or ASARI goes live, change one word here and the tags and
-  every "(in testing)" / "(w testach)" on the site follow.
+  When WhatsApp or ASARI goes live, change one word here and it appears
+  on the Features and Integrations pages.
 - `lib/content/home.ts`: homepage copy, both languages.
 - `lib/content/pages.ts`: Features, Integrations, Pricing and About copy.
 - `lib/content/product.ts`: how-it-works copy and the data-and-trust section.

@@ -1,9 +1,10 @@
 // Copy for the Features, Integrations, Pricing and About pages, in both
 // languages (December 2026 redesign).
 //
-// Every item that depends on a part of the product names it ("cap"), so the
-// page can label what is still in testing or planned (lib/capabilities.ts).
-// Nothing in testing is described as available.
+// Every item that depends on a part of the product names it ("cap"). The
+// pages show only items whose capability is "live" in lib/capabilities.ts;
+// anything in testing or planned stays here, hidden, and appears by itself
+// once its status changes. The site shows no status labels.
 
 import type { Locale } from "@/lib/i18n";
 import { assertSameShape, type Capability } from "@/lib/capabilities";
@@ -27,15 +28,12 @@ type FeaturesContent = {
     items: { name: string; text: string; cap: Capability }[];
   }[];
   compare: { eyebrow: string; title: string; lead: string; genericLabel: string; elliotLabel: string; rows: { topic: string; generic: string; elliot: string }[] };
-  roadmap: { title: string; text: string; items: string[] };
 };
 
 type IntegrationsContent = {
   meta: Meta;
   hero: Hero;
   groups: { title: string; text: string; items: { name: string; text: string; icon: IconName; cap: Capability }[] }[];
-  legendTitle: string;
-  legend: { live: string; testing: string; planned: string };
   other: { title: string; text: string };
 };
 
@@ -72,7 +70,7 @@ const RAW: Record<Locale, Content> = {
       hero: {
         eyebrow: "Features",
         title: "Everything Elliot does, in detail.",
-        description: "Seven parts of one front office, from the first enquiry to the agent's handover. Anything still in testing or planned is labelled as such.",
+        description: "Seven parts of one front office, from the first enquiry to the agent's handover.",
       },
       jump: "Jump to",
       categories: [
@@ -194,21 +192,16 @@ const RAW: Record<Locale, Content> = {
           { topic: "Your team", generic: "Runs on its own", elliot: "Agents approve follow-ups, see every conversation and can step in at any time" },
         ],
       },
-      roadmap: {
-        title: "On the roadmap",
-        text: "Planned, not built. We'll only describe these as features once agencies can use them.",
-        items: ["Tracking offers, negotiations and completed transactions", "Answering phone calls"],
-      },
     },
     integrations: {
       meta: {
         title: "Integrations: website chat, email, Google Calendar and your CRM",
-        description: "The tools Elliot works with today, and what is still in testing: website chat, Gmail and other inboxes, Google Calendar, spreadsheets, and CRMs through webhooks, Zapier or Make.",
+        description: "The tools Elliot works with: website chat, Gmail and other inboxes, Google Calendar, spreadsheets, and CRMs through webhooks, Zapier or Make.",
       },
       hero: {
         eyebrow: "Integrations",
         title: "Works with the tools your agency already uses.",
-        description: "What Elliot connects to today, and what is still in testing or planned. We set up every connection with you during implementation.",
+        description: "What Elliot connects to. We set up every connection with you during implementation.",
       },
       groups: [
         {
@@ -247,12 +240,6 @@ const RAW: Record<Locale, Content> = {
           ],
         },
       ],
-      legendTitle: "What the labels mean",
-      legend: {
-        live: "Agencies can use it today.",
-        testing: "Built, but not yet proven with a real agency, or waiting on someone else's approval.",
-        planned: "Not built yet.",
-      },
       other: {
         title: "Using something else?",
         text: "Tell us which tools your agency uses when you book a demo. If your CRM accepts webhooks or works with Zapier or Make, Elliot can send leads to it.",
@@ -306,7 +293,7 @@ const RAW: Record<Locale, Content> = {
         { q: "Are there usage limits?", a: "We don't publish fixed limits. Anything that applies to your agency, including any limits, is written into your quote before you sign." },
         { q: "What else could I pay for?", a: "VAT where it applies. Managed advertising is a separate, optional service with its own agreement; if you use it, you pay Google or Meta for the ads directly." },
         { q: "What support do I get?", a: "You deal directly with the person who sets Elliot up. They watch how it performs and adjust it with you." },
-        { q: "Which integrations are included?", a: "Everything marked as available on the integrations page: website chat, Gmail or forwarding from another inbox, Google Calendar, spreadsheet import, and leads to your CRM." },
+        { q: "Which integrations are included?", a: "Everything on the integrations page: website chat, Gmail or forwarding from another inbox, Google Calendar, spreadsheet import, and leads to your CRM." },
         { q: "Can I see it first?", a: "Yes. The live demo is free and open to everyone, and so is a 15-minute intro call." },
       ],
       integrationsLink: "See all integrations",
@@ -333,7 +320,7 @@ const RAW: Record<Locale, Content> = {
         items: [
           { title: "Agents stay in charge", text: "Elliot prepares the ground. The relationship, the advice and the deal stay with your team." },
           { title: "No made-up numbers", text: "We don't publish statistics, results or testimonials we can't back up." },
-          { title: "Honest about what's ready", text: "Anything still in testing or planned is labelled as such, here and in every conversation with us." },
+          { title: "Honest about what's ready", text: "We only describe what agencies can use today, here and in every conversation with us." },
           { title: "Set up with you", text: "Every agency is configured and tested with the person who runs it, before a single client sees Elliot." },
         ],
       },
@@ -360,7 +347,7 @@ const RAW: Record<Locale, Content> = {
       hero: {
         eyebrow: "Funkcje",
         title: "Wszystko, co robi Elliot, dokładnie.",
-        description: "Siedem części jednej recepcji, od pierwszego zapytania po przekazanie klienta agentowi. To, co jest jeszcze w testach lub w planach, jest wyraźnie oznaczone.",
+        description: "Siedem części jednej recepcji, od pierwszego zapytania po przekazanie klienta agentowi.",
       },
       jump: "Przejdź do",
       categories: [
@@ -482,21 +469,16 @@ const RAW: Record<Locale, Content> = {
           { topic: "Twój zespół", generic: "Działa sam", elliot: "Agenci zatwierdzają przypomnienia, widzą każdą rozmowę i mogą ją przejąć w każdej chwili" },
         ],
       },
-      roadmap: {
-        title: "W planach",
-        text: "Zaplanowane, jeszcze nie zbudowane. Opiszemy je jako funkcje dopiero wtedy, gdy biura będą mogły z nich korzystać.",
-        items: ["Śledzenie ofert, negocjacji i zakończonych transakcji", "Odbieranie połączeń telefonicznych"],
-      },
     },
     integrations: {
       meta: {
         title: "Integracje: czat na stronie, e-mail, Kalendarz Google i Twój CRM",
-        description: "Narzędzia, z którymi Elliot działa dziś, i te, które są jeszcze w testach: czat na stronie, Gmail i inne skrzynki, Kalendarz Google, arkusze oraz CRM przez webhook, Zapier lub Make.",
+        description: "Narzędzia, z którymi działa Elliot: czat na stronie, Gmail i inne skrzynki, Kalendarz Google, arkusze oraz CRM przez webhook, Zapier lub Make.",
       },
       hero: {
         eyebrow: "Integracje",
         title: "Działa z narzędziami, których Twoje biuro już używa.",
-        description: "Z czym Elliot łączy się dziś, a co jest jeszcze w testach lub w planach. Każde połączenie konfigurujemy razem z Tobą podczas wdrożenia.",
+        description: "Z czym łączy się Elliot. Każde połączenie konfigurujemy razem z Tobą podczas wdrożenia.",
       },
       groups: [
         {
@@ -535,12 +517,6 @@ const RAW: Record<Locale, Content> = {
           ],
         },
       ],
-      legendTitle: "Co oznaczają etykiety",
-      legend: {
-        live: "Biura mogą z tego korzystać już dziś.",
-        testing: "Zbudowane, ale jeszcze nie sprawdzone u prawdziwego biura albo czeka na czyjąś zgodę.",
-        planned: "Jeszcze nie zbudowane.",
-      },
       other: {
         title: "Korzystasz z czegoś innego?",
         text: "Napisz, jakich narzędzi używa Twoje biuro, gdy umawiasz prezentację. Jeśli Twój CRM przyjmuje webhooki albo działa z Zapierem lub Make, Elliot może przesyłać do niego klientów.",
@@ -594,7 +570,7 @@ const RAW: Record<Locale, Content> = {
         { q: "Czy są limity użycia?", a: "Nie publikujemy stałych limitów. Wszystko, co dotyczy Twojego biura, także ewentualne limity, jest zapisane w ofercie, zanim ją podpiszesz." },
         { q: "Za co jeszcze mogę zapłacić?", a: "VAT, jeśli ma zastosowanie. Obsługa reklam to osobna, opcjonalna usługa na podstawie osobnej umowy; jeśli z niej korzystasz, za reklamy płacisz bezpośrednio Google lub Mecie." },
         { q: "Jakie wsparcie dostaję?", a: "Współpracujesz bezpośrednio z osobą, która konfiguruje Elliota. Sprawdza, jak sobie radzi, i razem z Tobą go dopracowuje." },
-        { q: "Które integracje są w cenie?", a: "Wszystkie oznaczone na stronie integracji jako dostępne: czat na stronie, Gmail lub przekierowanie z innej skrzynki, Kalendarz Google, import ofert z arkusza i przesyłanie klientów do CRM." },
+        { q: "Które integracje są w cenie?", a: "Wszystkie ze strony integracji: czat na stronie, Gmail lub przekierowanie z innej skrzynki, Kalendarz Google, import ofert z arkusza i przesyłanie klientów do CRM." },
         { q: "Czy mogę najpierw zobaczyć?", a: "Tak. Demo na żywo jest bezpłatne i dostępne dla każdego, tak samo jak 15-minutowa rozmowa wstępna." },
       ],
       integrationsLink: "Zobacz wszystkie integracje",
@@ -621,7 +597,7 @@ const RAW: Record<Locale, Content> = {
         items: [
           { title: "Agenci decydują", text: "Elliot przygotowuje grunt. Relacja, doradztwo i transakcja zostają przy Twoim zespole." },
           { title: "Bez wymyślonych liczb", text: "Nie publikujemy statystyk, wyników ani opinii, których nie możemy potwierdzić." },
-          { title: "Uczciwie o tym, co gotowe", text: "To, co jest w testach lub w planach, jest tak oznaczone, tutaj i w każdej rozmowie z nami." },
+          { title: "Uczciwie o tym, co gotowe", text: "Opisujemy tylko to, z czego biura mogą korzystać już dziś, tutaj i w każdej rozmowie z nami." },
           { title: "Wdrażany razem z Tobą", text: "Każde biuro konfigurujemy i testujemy z osobą, która nim kieruje, zanim Elliot porozmawia z pierwszym klientem." },
         ],
       },

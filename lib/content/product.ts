@@ -60,8 +60,8 @@ const RAW: Record<Locale, Content> = {
       description: "We set Elliot up with you, and once it is live it answers around the clock.",
       items: [
         { title: "Map your workflow", detail: "How enquiries reach you today, who handles what, and where they get stuck." },
-        { title: "Connect your channels", detail: "Your website chat and email inbox, and WhatsApp[[whatsapp]] if you use it." },
-        { title: "Import and check listings", detail: "From a spreadsheet or ASARI CRM[[asari]]. We check prices, areas and availability come through correctly." },
+        { title: "Connect your channels", detail: "Your website chat and your email inbox." },
+        { title: "Import and check listings", detail: "From a spreadsheet. We check prices, areas and availability come through correctly." },
         { title: "Set knowledge and rules", detail: "Your fees, areas and FAQs, what Elliot does on its own and what waits for your approval." },
         { title: "Connect calendars and owners", detail: "Your agents' Google Calendars, who takes viewings and who gets which leads." },
         { title: "Test the whole journey", detail: "You try it as a client would, from the first message to a booked viewing, before any client talks to Elliot." },
@@ -76,7 +76,7 @@ const RAW: Record<Locale, Content> = {
       stages: [
         { title: "Set up", detail: "We load your listings, fees and FAQs and set the rules with you." },
         { title: "Try", detail: "You ask Elliot what your clients would ask, before any client talks to it." },
-        { title: "Go live", detail: "Elliot is switched on for your website chat and email, and WhatsApp[[whatsapp]] where connected." },
+        { title: "Go live", detail: "Elliot is switched on for your website chat and email." },
         { title: "Review", detail: "Read any conversation, see the leads and viewings, and tell us what to adjust." },
       ],
       exampleLabel: "Example: what one message sets in motion",
@@ -134,8 +134,8 @@ const RAW: Record<Locale, Content> = {
       description: "Konfigurujemy Elliota razem z Tobą, a po uruchomieniu odpowiada przez całą dobę.",
       items: [
         { title: "Mapa procesu", detail: "Jak dziś trafiają do Ciebie zapytania, kto czym się zajmuje i gdzie sprawy utykają." },
-        { title: "Podłączenie kanałów", detail: "Czat na stronie i skrzynka e-mail, a także WhatsApp[[whatsapp]], jeśli z niego korzystasz." },
-        { title: "Import i sprawdzenie ofert", detail: "Z arkusza lub z ASARI CRM[[asari]]. Sprawdzamy, czy ceny, lokalizacje i dostępność wczytują się poprawnie." },
+        { title: "Podłączenie kanałów", detail: "Czat na stronie i Twoja skrzynka e-mail." },
+        { title: "Import i sprawdzenie ofert", detail: "Z arkusza. Sprawdzamy, czy ceny, lokalizacje i dostępność wczytują się poprawnie." },
         { title: "Wiedza i zasady", detail: "Twoje opłaty, lokalizacje i FAQ, co Elliot robi sam, a co czeka na Twoją zgodę." },
         { title: "Kalendarze i opiekunowie", detail: "Kalendarze Google agentów, kto prowadzi prezentacje i kto dostaje których klientów." },
         { title: "Test całej ścieżki", detail: "Sprawdzasz Elliota jak klient, od pierwszej wiadomości po umówioną prezentację, zanim porozmawia z nim jakikolwiek klient." },
@@ -150,7 +150,7 @@ const RAW: Record<Locale, Content> = {
       stages: [
         { title: "Konfiguracja", detail: "Wczytujemy Twoje oferty, opłaty i najczęstsze pytania i ustalamy z Tobą zasady." },
         { title: "Próba", detail: "Zadajesz Elliotowi pytania, jakie zadają Twoi klienci, zanim porozmawia z nim jakikolwiek klient." },
-        { title: "Start", detail: "Elliot zostaje włączony na czacie na stronie i w e-mailu, a tam, gdzie jest podłączony, także na WhatsAppie[[whatsapp]]." },
+        { title: "Start", detail: "Elliot zostaje włączony na czacie na stronie i w e-mailu." },
         { title: "Przegląd", detail: "Czytasz dowolną rozmowę, widzisz klientów i prezentacje i mówisz nam, co poprawić." },
       ],
       exampleLabel: "Przykład: co uruchamia jedna wiadomość",

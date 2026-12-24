@@ -2,7 +2,6 @@ import PageHero from "@/components/sections/PageHero";
 import Security from "@/components/sections/Security";
 import ScreenFrame from "@/components/showcase/ScreenFrame";
 import ClosingCTA from "@/components/site/ClosingCTA";
-import StatusBadge from "@/components/site/StatusBadge";
 import { Section, SectionHeader, Check } from "@/components/site/Section";
 import { IconTile } from "@/components/home/HomeIcon";
 import { ElliotMark } from "@/components/ElliotLogoArt";
@@ -10,8 +9,8 @@ import { PAGES } from "@/lib/content/pages";
 import { statusOf } from "@/lib/capabilities";
 import type { Locale } from "@/lib/i18n";
 
-// Features: seven categories, each with what Elliot does, a label on anything
-// not yet available, and a real dashboard screen.
+// Features: seven categories, each with what Elliot does and a real dashboard
+// screen. Only what agencies can use today is listed (lib/capabilities.ts).
 export default function FeaturesPage({ locale }: { locale: Locale }) {
   const t = PAGES[locale].features;
   return (
@@ -37,23 +36,19 @@ export default function FeaturesPage({ locale }: { locale: Locale }) {
               <h2 className="mt-6 text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-white md:text-[2.4rem]">{c.title}</h2>
               <p className="mt-4 text-[17px] leading-relaxed text-slate-600">{c.text}</p>
               <ul className="mt-8 divide-y divide-white/[0.07] border-y border-white/[0.07]">
-                {c.items.map((item) => {
-                  const status = statusOf(item.cap);
-                  return (
+                {c.items
+                  .filter((item) => statusOf(item.cap) === "live")
+                  .map((item) => (
                     <li key={item.name} className="flex gap-4 py-4">
-                      <span className={`mt-1 ${status === "live" ? "text-[#e8c08e]" : "text-white/35"}`}>
+                      <span className="mt-1 text-[#e8c08e]">
                         <Check />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                          <span className={`text-[15.5px] font-semibold ${status === "live" ? "text-white" : "text-white/70"}`}>{item.name}</span>
-                          <StatusBadge status={status} locale={locale} />
-                        </span>
+                        <span className="block text-[15.5px] font-semibold text-white">{item.name}</span>
                         <span className="mt-1 block text-[14.5px] leading-relaxed text-slate-600">{item.text}</span>
                       </span>
                     </li>
-                  );
-                })}
+                  ))}
               </ul>
             </div>
             <ScreenFrame screen={c.screen} alt={c.screenAlt} sizes="(min-width: 1024px) 600px, 100vw" className={`lg:sticky lg:top-28 ${i % 2 ? "lg:order-1" : ""}`} />
@@ -90,17 +85,6 @@ export default function FeaturesPage({ locale }: { locale: Locale }) {
                   </span>
                 </span>
               </li>
-            ))}
-          </ul>
-        </div>
-        <div className="mx-auto mt-10 max-w-5xl rounded-[20px] border border-dashed border-white/15 px-7 py-6">
-          <p className="flex items-center gap-3 text-[15px] font-semibold text-white">
-            {t.roadmap.title} <StatusBadge status="planned" locale={locale} />
-          </p>
-          <p className="mt-2 text-[14.5px] text-slate-600">{t.roadmap.text}</p>
-          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[14.5px] text-white/70">
-            {t.roadmap.items.map((x) => (
-              <li key={x}>· {x}</li>
             ))}
           </ul>
         </div>

@@ -5,10 +5,10 @@
 //            someone else, e.g. Meta's verification)
 //   planned  not built
 //
-// This is our own record, and it decides the labels on the Features and
-// Integrations pages ("In testing", "Planned"): change a status here and those
-// pages follow. The homepage and Pricing page only describe what is "live".
-// Check this list before claiming anything new.
+// This is our own record. The website shows no status labels: the Features
+// and Integrations pages list only what is "live" here, so changing a status
+// to "live" is what puts an item on the site. Check this list before
+// claiming anything new.
 //
 // Rule: "live" means a real agency could use it today. Code that exists but
 // hasn't run for a real agency is "testing".
@@ -45,26 +45,16 @@ export type Capability = keyof typeof CAPABILITIES;
 
 export const statusOf = (cap: Capability): Status => CAPABILITIES[cap];
 
-export const STATUS_LABEL: Record<Locale, Record<Status, string>> = {
-  en: { live: "Available now", testing: "In testing", planned: "Planned" },
-  pl: { live: "Dostępne", testing: "W testach", planned: "W planach" },
-};
-
-/** What follows a name in running text, so nothing in testing reads as available. */
-const SUFFIX: Record<Locale, Record<Status, string>> = {
-  en: { live: "", testing: " (in testing)", planned: " (planned)" },
-  pl: { live: "", testing: " (w testach)", planned: " (w planach)" },
-};
-
 /**
- * Sentences mention a capability as "WhatsApp[[whatsapp]]". This turns the
- * marker into "" while it is live and into " (in testing)" / " (w testach)"
- * while it isn't, so the wording follows CAPABILITIES by itself.
+ * Sentences may mention a capability as "WhatsApp[[whatsapp]]". The site shows
+ * no statuses, so the marker is removed, and a marker on anything that isn't
+ * live stops the build: leave such a capability out of the sentence instead.
  */
-export function withStatus(text: string, locale: Locale): string {
+export function withStatus(text: string, _locale?: Locale): string {
   return text.replace(/\[\[(\w+)\]\]/g, (_, name: string) => {
     if (!(name in CAPABILITIES)) throw new Error(`Unknown capability "${name}" in: ${text}`);
-    return SUFFIX[locale][CAPABILITIES[name as Capability]];
+    if (CAPABILITIES[name as Capability] !== "live") throw new Error(`"${name}" is not live, so the site can't mention it: ${text}`);
+    return "";
   });
 }
 
