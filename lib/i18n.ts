@@ -12,7 +12,10 @@ export function localeFromPath(pathname: string | null | undefined): Locale {
 /** Pages that exist in both languages, so the language switch lands on the twin. */
 export const PAGE_TWINS: [en: string, pl: string][] = [
   ["/", "/pl"],
-  ["/product", "/pl/produkt"],
+  ["/features", "/pl/funkcje"],
+  ["/integrations", "/pl/integracje"],
+  ["/pricing", "/pl/cennik"],
+  ["/about", "/pl/o-nas"],
   ["/how-it-works", "/pl/jak-to-dziala"],
   ["/industries/real-estate", "/pl/nieruchomosci"],
   ["/managed-advertising", "/pl/obsluga-reklam"],
@@ -34,15 +37,13 @@ export function twinPath(pathname: string, target: Locale): string {
 export const UI = {
   en: {
     nav: [
-      { href: "/product", label: "Product" },
-      { href: "/how-it-works", label: "How it works" },
-      { href: "/industries/real-estate", label: "Real estate" },
-      { href: "/managed-advertising", label: "Advertising" },
-      { href: "/#pricing", label: "Pricing" },
-      { href: "/contact", label: "Contact" },
+      { href: "/features", label: "Features" },
+      { href: "/integrations", label: "Integrations" },
+      { href: "/pricing", label: "Pricing" },
+      { href: "/about", label: "About" },
     ],
     talk: "Talk to Elliot",
-    book: "Request a demo",
+    book: "Book a demo",
     signIn: "Sign in",
     bookHref: "/book",
     home: "/",
@@ -51,25 +52,26 @@ export const UI = {
     switchLabel: "Polski",
     switchAria: "Przełącz na język polski",
     footer: {
-      tagline:
-        "Revenue operations for real estate agencies: Elliot keeps every enquiry moving, from the first message to the viewing and the agent's follow-up.",
+      tagline: "The AI front office for estate agencies: Elliot turns incoming property enquiries into qualified prospects and organised viewings.",
       columns: [
         {
           title: "Product",
           links: [
-            { href: "/product", label: "Overview" },
+            { href: "/features", label: "Features" },
             { href: "/how-it-works", label: "How it works" },
-            { href: "/industries/real-estate", label: "Real estate" },
-            { href: "/managed-advertising", label: "Managed advertising" },
-            { href: "/#pricing", label: "Pricing" },
+            { href: "/integrations", label: "Integrations" },
+            { href: "/pricing", label: "Pricing" },
+            { href: "/demo", label: "Live demo" },
           ],
         },
         {
-          title: "Get in touch",
+          title: "Company",
           links: [
-            { href: "/book", label: "Book a call" },
-            { href: "/demo", label: "Live demo" },
-            { href: "/contact", label: "Contact form" },
+            { href: "/about", label: "About" },
+            { href: "/industries/real-estate", label: "For estate agencies" },
+            { href: "/managed-advertising", label: "Managed advertising" },
+            { href: "/book", label: "Book a demo" },
+            { href: "/contact", label: "Contact" },
           ],
         },
         {
@@ -80,17 +82,15 @@ export const UI = {
           ],
         },
       ],
-      operator: "Made in Poland.",
+      operator: "Made in Warsaw, Poland.",
     },
   },
   pl: {
     nav: [
-      { href: "/pl/produkt", label: "Produkt" },
-      { href: "/pl/jak-to-dziala", label: "Jak to działa" },
-      { href: "/pl/nieruchomosci", label: "Nieruchomości" },
-      { href: "/pl/obsluga-reklam", label: "Reklamy" },
-      { href: "/pl#cennik", label: "Cennik" },
-      { href: "/pl/kontakt", label: "Kontakt" },
+      { href: "/pl/funkcje", label: "Funkcje" },
+      { href: "/pl/integracje", label: "Integracje" },
+      { href: "/pl/cennik", label: "Cennik" },
+      { href: "/pl/o-nas", label: "O nas" },
     ],
     talk: "Porozmawiaj z Elliotem",
     book: "Umów prezentację",
@@ -102,25 +102,26 @@ export const UI = {
     switchLabel: "English",
     switchAria: "Switch to English",
     footer: {
-      tagline:
-        "Obsługa sprzedaży dla biur nieruchomości: Elliot prowadzi każde zapytanie, od pierwszej wiadomości po prezentację i kontakt agenta.",
+      tagline: "Recepcja AI dla biur nieruchomości: Elliot zamienia przychodzące zapytania w zakwalifikowanych klientów i umówione prezentacje.",
       columns: [
         {
           title: "Produkt",
           links: [
-            { href: "/pl/produkt", label: "Przegląd" },
+            { href: "/pl/funkcje", label: "Funkcje" },
             { href: "/pl/jak-to-dziala", label: "Jak to działa" },
-            { href: "/pl/nieruchomosci", label: "Nieruchomości" },
-            { href: "/pl/obsluga-reklam", label: "Obsługa reklam" },
-            { href: "/pl#cennik", label: "Cennik" },
+            { href: "/pl/integracje", label: "Integracje" },
+            { href: "/pl/cennik", label: "Cennik" },
+            { href: "/pl/demo", label: "Demo na żywo" },
           ],
         },
         {
-          title: "Kontakt",
+          title: "Firma",
           links: [
-            { href: "/pl/rezerwacja", label: "Umów rozmowę" },
-            { href: "/pl/demo", label: "Demo na żywo" },
-            { href: "/pl/kontakt", label: "Formularz kontaktowy" },
+            { href: "/pl/o-nas", label: "O nas" },
+            { href: "/pl/nieruchomosci", label: "Dla biur nieruchomości" },
+            { href: "/pl/obsluga-reklam", label: "Obsługa reklam" },
+            { href: "/pl/rezerwacja", label: "Umów prezentację" },
+            { href: "/pl/kontakt", label: "Kontakt" },
           ],
         },
         {
@@ -131,7 +132,7 @@ export const UI = {
           ],
         },
       ],
-      operator: "Stworzone w Polsce.",
+      operator: "Stworzone w Warszawie.",
     },
   },
 } as const;

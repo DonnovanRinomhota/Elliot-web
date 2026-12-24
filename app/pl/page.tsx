@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import HomePage from "@/components/home/HomePage";
-import { withStatus } from "@/lib/capabilities";
 
 export const metadata: Metadata = {
-  title: { absolute: "Elliot: obsługa sprzedaży dla biur nieruchomości" },
-  description: withStatus(
-    "Elliot prowadzi każde zapytanie o nieruchomość: odpowiada na Twojej stronie, w e-mailu i na WhatsAppie[[whatsapp]], kwalifikuje kupujących i najemców, dopasowuje oferty, umawia prezentacje i przekazuje klienta agentom.",
-    "pl",
-  ),
+  title: { absolute: "Elliot: recepcja AI dla biur nieruchomości" },
+  description:
+    "Elliot to asystent AI dla biur nieruchomości: odpowiada na zapytania w dzień i w nocy, kwalifikuje kupujących i najemców, dopasowuje oferty i umawia prezentacje w kalendarzach agentów. Agenci zachowują kontrolę.",
   alternates: { canonical: "/pl", languages: { en: "/", pl: "/pl" } },
   openGraph: {
-    title: "Elliot: żadne zapytanie o nieruchomość nie utknie",
-    description: "Obsługa sprzedaży dla biur nieruchomości. AI przejmuje pracę operacyjną, a agenci zamykają transakcje.",
+    title: "Elliot: więcej zapytań zamienionych w prezentacje",
+    description: "Recepcja AI dla biur nieruchomości. Elliot odpowiada, kwalifikuje, dopasowuje oferty i umawia prezentacje, a agenci zamykają transakcje.",
     locale: "pl_PL",
     url: "/pl",
   },
