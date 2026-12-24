@@ -2,7 +2,7 @@ import PageHero from "@/components/sections/PageHero";
 import HowItWorks from "@/components/sections/HowItWorks";
 import TrainTestDeploy from "@/components/sections/TrainTestDeploy";
 import DashboardScreen from "@/components/sections/DashboardScreen";
-import FinalCTA from "@/components/sections/FinalCTA";
+import ClosingCTA from "@/components/site/ClosingCTA";
 import { PRODUCT } from "@/lib/content/product";
 import type { Locale } from "@/lib/i18n";
 
@@ -15,7 +15,7 @@ export default function HowItWorksPage({ locale }: { locale: Locale }) {
       <HowItWorks locale={locale} />
       <TrainTestDeploy locale={locale} />
       <DashboardScreen locale={locale} />
-      <FinalCTA locale={locale} />
+      <ClosingCTA locale={locale} where="how-it-works" />
     </>
   );
 }

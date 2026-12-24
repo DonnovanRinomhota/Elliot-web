@@ -52,15 +52,20 @@ export default function Navbar() {
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-8 xl:flex 2xl:gap-10" aria-label="Primary">
+        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="whitespace-nowrap text-[15px] font-medium text-white/85 transition-colors hover:text-white">
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={pathname === l.href ? "page" : undefined}
+              className={`whitespace-nowrap text-[15px] font-medium transition-colors hover:text-white ${pathname === l.href ? "text-white" : "text-white/75"}`}
+            >
               {l.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 xl:flex">
+        <div className="hidden items-center gap-5 lg:flex">
           <Link
             href={twinPath(pathname, other)}
             hrefLang={other}
@@ -72,17 +77,17 @@ export default function Navbar() {
           <a href={`${DASHBOARD_URL}/login`} className="text-[15px] font-medium text-white/90 transition-colors hover:text-white">
             {t.signIn}
           </a>
-          <ButtonLink href={t.bookHref} variant="primary" size="md" arrow>
+          <ButtonLink href={t.bookHref} variant="primary" size="md" arrow data-track="book_demo_click" data-track-where="nav">
             {t.book}
           </ButtonLink>
         </div>
 
-        <div className="flex items-center gap-2 xl:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <Link
             href={twinPath(pathname, other)}
             hrefLang={other}
             aria-label={t.switchAria}
-            className="px-2 py-2 text-[13px] font-semibold tracking-[0.12em] text-white/70"
+            className="px-3 py-3 text-[13px] font-semibold tracking-[0.12em] text-white/70"
           >
             {other.toUpperCase()}
           </Link>
@@ -101,7 +106,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-white/10 px-6 pb-6 pt-3 xl:hidden">
+        <div className="border-t border-white/10 px-6 pb-6 pt-3 lg:hidden">
           <nav className="flex flex-col" aria-label="Mobile">
             {links.map((l) => (
               <Link
@@ -118,7 +123,7 @@ export default function Navbar() {
             </a>
           </nav>
           <div className="mt-3 flex flex-col gap-3">
-            <ButtonLink href={t.bookHref} variant="primary" size="lg" className="w-full" arrow onClick={() => setOpen(false)}>
+            <ButtonLink href={t.bookHref} variant="primary" size="lg" className="w-full" arrow onClick={() => setOpen(false)} data-track="book_demo_click" data-track-where="mobile-menu">
               {t.book}
             </ButtonLink>
             <Button

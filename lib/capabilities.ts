@@ -5,10 +5,10 @@
 //            someone else, e.g. Meta's verification)
 //   planned  not built
 //
-// This is our own record. Since the November 2026 redesign the website no
-// longer shows these statuses to visitors (no "Available now" / "In testing"
-// labels); what the site promises is decided in the page copy. Keep this
-// list current anyway: it is what we check before claiming something new.
+// This is our own record, and it decides the labels on the Features and
+// Integrations pages ("In testing", "Planned"): change a status here and those
+// pages follow. The homepage and Pricing page only describe what is "live".
+// Check this list before claiming anything new.
 //
 // Rule: "live" means a real agency could use it today. Code that exists but
 // hasn't run for a real agency is "testing".
@@ -46,14 +46,14 @@ export type Capability = keyof typeof CAPABILITIES;
 export const statusOf = (cap: Capability): Status => CAPABILITIES[cap];
 
 export const STATUS_LABEL: Record<Locale, Record<Status, string>> = {
-  en: { live: "Available now", testing: "In testing", planned: "Not yet" },
-  pl: { live: "Dostępne", testing: "W testach", planned: "Jeszcze nie" },
+  en: { live: "Available now", testing: "In testing", planned: "Planned" },
+  pl: { live: "Dostępne", testing: "W testach", planned: "W planach" },
 };
 
-/** What follows a name in running text. Empty: the site shows no statuses. */
+/** What follows a name in running text, so nothing in testing reads as available. */
 const SUFFIX: Record<Locale, Record<Status, string>> = {
-  en: { live: "", testing: "", planned: "" },
-  pl: { live: "", testing: "", planned: "" },
+  en: { live: "", testing: " (in testing)", planned: " (planned)" },
+  pl: { live: "", testing: " (w testach)", planned: " (w planach)" },
 };
 
 /**

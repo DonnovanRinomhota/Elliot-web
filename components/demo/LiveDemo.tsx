@@ -6,6 +6,7 @@ import type { ChatMessage, VisitorDetails } from "@/lib/types";
 import ElliotChatMessage, { TypingIndicator } from "@/components/chat/ElliotChatMessage";
 import ElliotChatInput from "@/components/chat/ElliotChatInput";
 import { LIVE_BACKEND, requestDemoAccess, sendChatMessage } from "@/services/elliotApi";
+import { track } from "@/lib/track";
 
 // The live demo on /demo: the visitor leaves their details, then chats with
 // the demo agency ("Demo Nieruchomości") exactly as an agency's client would.
@@ -136,6 +137,7 @@ export default function LiveDemo({ locale }: { locale: Locale }) {
     const r = await requestDemoAccess({ name, email, phone: form.phone.trim(), agency: form.agency.trim(), lang: locale, website: form.website });
     setBusy(false);
     if (!r.ok) return setError(t.failed);
+    track("live_demo_opened", { lang: locale });
     const a: Access = { tenantSlug: r.tenantSlug, visitor: { name, email, phone: form.phone.trim() || null } };
     try {
       localStorage.setItem(KEY, JSON.stringify(a));

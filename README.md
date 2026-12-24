@@ -19,16 +19,21 @@ npm run build      # production build (run before merging)
 
 | English | Polish | What it is |
 |---|---|---|
-| `/` | `/pl` | Home: what Elliot does, how it works, tools, pricing |
-| `/product` | `/pl/produkt` | Capabilities, control, integrations, data and trust |
+| `/` | `/pl` | Home: problem, how it works, the product, human control, implementation and price, booking |
+| `/features` | `/pl/funkcje` | Every feature in seven groups, with "In testing" / "Planned" labels; data and trust |
+| `/integrations` | `/pl/integracje` | Every connection and its status |
+| `/pricing` | `/pl/cennik` | The plan, the setup and the questions agencies ask before booking |
+| `/about` | `/pl/o-nas` | What Elliot is and how we work |
 | `/how-it-works` | `/pl/jak-to-dziala` | Set-up steps and the dashboard |
 | `/industries/real-estate` | `/pl/nieruchomosci` | Elliot for estate agencies |
+| `/managed-advertising` | `/pl/obsluga-reklam` | The optional advertising service |
 | `/book` | `/pl/rezerwacja` | Book a 15-minute intro call or 30-minute demo (Google Meet) |
 | `/demo` | `/pl/demo` | Live demo: a sample agency to chat with |
 | `/contact` | `/pl/kontakt` | Contact form |
 | `/privacy`, `/terms` | `/pl/prywatnosc`, `/pl/regulamin` | Legal |
 
-`/solutions` and `/industries` redirect to `/product` and
+`/product` and `/pl/produkt` (the old Product page), `/solutions` and
+`/industries` redirect to `/features`, `/pl/funkcje` and
 `/industries/real-estate` (`next.config.mjs`).
 
 ## Checks
@@ -41,13 +46,18 @@ green tick before merging; Vercel deploys `main` by itself.
 ## Where the words live
 
 - **`lib/capabilities.ts`: how far each feature is** (`live`, `testing`,
-  `planned`). This is the only place a status is written; every page in both
-  languages reads it. Mark something `live` only when a real agency can use
+  `planned`). This is the only place a status is written; the labels on the
+  Features and Integrations pages and every "(in testing)" in running text
+  come from it. The homepage and Pricing page only describe what is `live`. Mark something `live` only when a real agency can use
   it today. Code that exists but hasn't run for a real agency is `testing`.
   When WhatsApp or ASARI goes live, change one word here and the tags and
   every "(in testing)" / "(w testach)" on the site follow.
 - `lib/content/home.ts`: homepage copy, both languages.
-- `lib/content/product.ts`: product and how-it-works copy, both languages.
+- `lib/content/pages.ts`: Features, Integrations, Pricing and About copy.
+- `lib/content/product.ts`: how-it-works copy and the data-and-trust section.
+- `lib/track.ts`: names of the conversion events (demo bookings, contact,
+  live demo, product tour, pricing). Nothing is sent anywhere until an
+  analytics tool is added: see `docs/website-redesign-2026-12.md`.
 - In the copy, an item names its capability (`cap: "whatsapp"`), and a
   sentence marks one as `WhatsApp[[whatsapp]]`.
 - Every page exists in both languages. English and Polish must have the same

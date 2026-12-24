@@ -17,7 +17,7 @@ export default function Footer() {
         <div className="col-span-2">
           <Logo />
           <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-slate-600">{t.tagline}</p>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-5 inline-block text-[14px] font-medium text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-4 inline-block py-2 text-[14px] font-medium text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline">
             {CONTACT_EMAIL}
           </a>
         </div>
@@ -25,10 +25,10 @@ export default function Footer() {
         {t.columns.map((col) => (
           <div key={col.title}>
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-white/80">{col.title}</p>
-            <ul className="mt-5 flex flex-col gap-3">
+            <ul className="mt-4 flex flex-col gap-1">
               {col.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-[14px] text-slate-600 transition-colors hover:text-white">
+                  <Link href={l.href} className="inline-block py-1.5 text-[14px] text-slate-600 transition-colors hover:text-white">
                     {l.label}
                   </Link>
                 </li>

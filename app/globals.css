@@ -190,6 +190,40 @@
     box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
 
+  /* December 2026 redesign: deep navy and charcoal, one hairline between
+     sections, electric blue only for small product details. */
+  .section-ink {
+    background: linear-gradient(180deg, #08101d 0%, #0a1322 100%);
+  }
+  .section-rule {
+    position: relative;
+  }
+  .section-rule::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09) 20%, rgba(255, 255, 255, 0.09) 80%, transparent);
+  }
+  /* A quiet surface for product pictures and grouped content. */
+  .surface {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .surface-strong {
+    background: linear-gradient(180deg, #0f1a2e 0%, #0b1424 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 30px 70px -45px rgba(0, 0, 0, 0.9);
+  }
+  /* Floating cards over the hero's product picture. */
+  .float-card {
+    background: linear-gradient(180deg, rgba(20, 32, 54, 0.92), rgba(12, 21, 38, 0.94));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
   /* Small static "online" marker. */
   .presence-dot {
     @apply relative inline-flex h-2 w-2 rounded-full bg-brass;
@@ -243,47 +277,18 @@
   }
 }
 
-/* ── Motion: the hero's glass cards ── */
+/* ── Motion: the hero's cards come in once ── */
 @keyframes hero-card-in {
   from { opacity: 0; transform: translateY(18px) scale(0.96); }
   to { opacity: 1; transform: none; }
 }
-@keyframes hero-float {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -9px, 0); }
-}
-@keyframes hero-float-side {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(3px, -7px, 0) rotate(-0.6deg); }
-}
 .hero-card-in { opacity: 0; animation: hero-card-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-.hero-float-a { animation: hero-float-side 6.5s ease-in-out 1s infinite; will-change: transform; }
-.hero-float-b { animation: hero-float 7.5s ease-in-out 1.4s infinite; will-change: transform; }
-.hero-float-c { animation: hero-float-side 8.5s ease-in-out 0.6s infinite reverse; will-change: transform; }
 
-/* ── Motion: "Fits into how you already work" ── */
-@keyframes tools-flow { to { stroke-dashoffset: -32; } }
-@keyframes tools-spin { to { transform: rotate(360deg); } }
-@keyframes tools-pulse {
-  0% { transform: scale(0.55); opacity: 0.55; }
-  100% { transform: scale(2.1); opacity: 0; }
-}
-@keyframes tools-glow {
-  0%, 100% { box-shadow: 0 0 50px 10px rgba(70, 130, 255, 0.35); }
-  50% { box-shadow: 0 0 70px 18px rgba(217, 165, 108, 0.42); }
-}
-@keyframes tools-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-@keyframes tools-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-.tools-flow { animation: tools-flow 1.6s linear infinite; }
-.tools-spin { animation: tools-spin 60s linear infinite; }
-.tools-spin-back { animation: tools-spin 90s linear infinite reverse; }
-.tools-pulse { animation: tools-pulse 3.2s ease-out infinite; }
-.tools-glow { animation: tools-glow 5s ease-in-out infinite; }
-.tools-bob { animation: tools-bob 4.5s ease-in-out infinite; }
-.tools-dot { animation: tools-dot 2.4s ease-in-out infinite; }
+/* "Elliot is replying": three dots. */
+@keyframes typing { 0%, 60%, 100% { opacity: 0.25; transform: none; } 30% { opacity: 1; transform: translateY(-2px); } }
+.typing-dot { animation: typing 1.4s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
 
 /* A dashboard screenshot fading in when its tab is chosen. */
 @keyframes screen-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

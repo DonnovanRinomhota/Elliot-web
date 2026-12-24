@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
 export default function Security({ locale = "en" }: { locale?: Locale }) {
   const t = PRODUCT[locale].security;
   return (
-    <section className="section-light py-24 md:py-32">
+    <section className="section-ink section-rule py-24 md:py-32">
       <div className="container-content">
         <SectionHeading
           eyebrow={t.eyebrow}

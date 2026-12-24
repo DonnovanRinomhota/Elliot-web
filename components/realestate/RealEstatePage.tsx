@@ -49,7 +49,7 @@ const CONTENT = {
     local: [
       { title: "Polish and English", text: "Elliot replies in the language the client writes in, usually Polish or English." },
       { title: "Your currency, your streets", text: "Prices in złoty or euro and addresses exactly as they are in your listings." },
-      { title: "Your tools", text: "Listings from a spreadsheet or ASARI CRM, leads to your CRM directly or via Zapier or Make." },
+      { title: "Your tools", text: "Listings from a spreadsheet (ASARI CRM is in testing), leads to your CRM directly or via Zapier or Make." },
       { title: "Your time zone", text: "Viewing times are offered in your time zone, from your agents' real calendars." },
     ],
     convoLabel: "Example conversation",
@@ -122,7 +122,7 @@ const CONTENT = {
     local: [
       { title: "Po polsku i po angielsku", text: "Elliot odpowiada w języku, w którym pisze klient, zwykle po polsku lub po angielsku." },
       { title: "Twoja waluta, Twoje ulice", text: "Ceny w złotych lub euro i adresy dokładnie takie, jak w Twoich ofertach." },
-      { title: "Twoje narzędzia", text: "Oferty z arkusza lub z ASARI CRM, klienci do Twojego CRM bezpośrednio albo przez Zapier lub Make." },
+      { title: "Twoje narzędzia", text: "Oferty z arkusza (ASARI CRM w testach), klienci do Twojego CRM bezpośrednio albo przez Zapier lub Make." },
       { title: "Twoja strefa czasowa", text: "Terminy prezentacji w Twojej strefie czasowej, z prawdziwych kalendarzy agentów." },
     ],
     convoLabel: "Przykładowa rozmowa",
